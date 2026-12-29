@@ -14,9 +14,12 @@ services:
       REDIS_PASSWORD: ${REDIS_PASSWORD:-replace-with-a-long-random-password}
       READ_ONLY: ${READ_ONLY:-false}
     networks:
+      - backend
       - jatraa-backend
 
 networks:
+  backend:
+    driver: bridge
   jatraa-backend:
-    name: jatraa-backend_backend
+    name: ${REDIS_NETWORK:-jatraa-backend_backend}
     external: true
