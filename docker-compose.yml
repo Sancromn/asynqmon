@@ -5,9 +5,18 @@ services:
       dockerfile: Dockerfile
     container_name: asynqmon
     restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
     environment:
       PORT: 8080
-      REDIS_ADDR: ${REDIS_ADDR:-localhost:6379}
+      REDIS_ADDR: ${REDIS_ADDR:-redis:6379}
       REDIS_DB: ${REDIS_DB:-0}
       REDIS_PASSWORD: ${REDIS_PASSWORD:-replace-with-a-long-random-password}
       READ_ONLY: ${READ_ONLY:-false}
+    networks:
+      - jatraa-backend
+
+networks:
+  jatraa-backend:
+    name: jatraa-backend_backend
+    external: true
