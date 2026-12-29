@@ -1,0 +1,14 @@
+services:
+  asynqmon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: asynqmon
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PORT: 8080
+      REDIS_ADDR: ${REDIS_ADDR:-localhost:6379}
+      # REDIS_DB: ${REDIS_DB:-0}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-replace-with-a-long-random-password}
+      READ_ONLY: ${READ_ONLY:-false}
